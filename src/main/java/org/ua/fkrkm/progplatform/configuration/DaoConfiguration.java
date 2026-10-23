@@ -3,8 +3,6 @@ package org.ua.fkrkm.progplatform.configuration;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
-import org.springframework.data.mongodb.MongoDatabaseFactory;
 import org.ua.fkrkm.proglatformdao.dao.*;
 import org.ua.fkrkm.proglatformdao.dao.impl.*;
 
@@ -115,16 +113,14 @@ public class DaoConfiguration {
         return new AuthDaoImpl(dataSource);
     }
 
-    //=============================MongoDB===================================
-
     /**
      * DAO тестів
      *
-     * @param mongoDatabaseFactory джерело підключення до MongoDB
+     * @param dataSource джерело бази даних
      * @return TestDaoI інтерфейс DAO тестів
      */
     @Bean
-    public TestDaoI getTestDao(@Qualifier("mongoConnectFactory") MongoDatabaseFactory mongoDatabaseFactory) {
-        return new TestDaoImpl(mongoDatabaseFactory);
+    public TestDaoI getTestDao(@Qualifier("databaseProg") DataSource dataSource) {
+        return new TestDaoImpl(dataSource);
     }
 }

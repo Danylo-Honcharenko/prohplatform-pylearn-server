@@ -1,14 +1,13 @@
 package org.ua.fkrkm.progplatform.converters;
 
-import org.ua.fkrkm.progplatformclientlib.data.TestResultsData;
-import org.ua.fkrkm.progplatformclientlib.data.CheckTestAnswersResultData;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 import org.ua.fkrkm.proglatformdao.entity.TestResult;
-import org.ua.fkrkm.proglatformdao.entityMongo.Question;
-import org.ua.fkrkm.proglatformdao.entityMongo.view.AnswerView;
+import org.ua.fkrkm.progplatformclientlib.data.AnswerData;
+import org.ua.fkrkm.progplatformclientlib.data.CheckTestAnswersResultData;
+import org.ua.fkrkm.progplatformclientlib.data.QuestionAnswerData;
 import org.ua.fkrkm.progplatformclientlib.response.*;
 
 import java.lang.reflect.Type;
@@ -22,9 +21,7 @@ public class TestResultListToTestResultsResponseResponse implements Converter<Li
 
     @Override
     public TestResultsResponse convert(List<TestResult> source) {
-        return new TestResultsResponse(TestResultsData.builder()
-                .results(convertListTestResultToListCheckTestAnswersResultData(source))
-                .build());
+        return new TestResultsResponse(convertListTestResultToListCheckTestAnswersResultData(source));
     }
 
     /**
@@ -49,8 +46,8 @@ public class TestResultListToTestResultsResponseResponse implements Converter<Li
         return CheckTestAnswersResultData.builder()
                 .currentAssessment(source.getAssessment())
                 .maxAssessment(source.getMaxAssessment())
-                .correctAnswers(this.convertStringToListAnswerView(source.getCorrect()))
-                .wrongAnswers(this.convertStringToListQuestion(source.getIncorrect()))
+                .correctAnswers(this.convertStringToListAnswerData(source.getCorrect()))
+                .wrongAnswers(this.convertStringToListQuestionAnswerData(source.getIncorrect()))
                 .created(source.getCreated())
                 .build();
     }
@@ -59,10 +56,10 @@ public class TestResultListToTestResultsResponseResponse implements Converter<Li
      * Конвертуємо строку у список об'єктів
      *
      * @param answer вхідна строка
-     * @return List<AnswerView> список об'єктів
+     * @return List<AnswerData> список об'єктів
      */
-    private List<AnswerView> convertStringToListAnswerView(String answer) {
-        Type listOfMyClassObject = new TypeToken<ArrayList<AnswerView>>() {}.getType();
+    private List<AnswerData> convertStringToListAnswerData(String answer) {
+        Type listOfMyClassObject = new TypeToken<ArrayList<AnswerData>>() {}.getType();
         return gson.fromJson(answer, listOfMyClassObject);
     }
 
@@ -70,10 +67,10 @@ public class TestResultListToTestResultsResponseResponse implements Converter<Li
      * Конвертуємо строку у список об'єктів
      *
      * @param question вхідна строка
-     * @return List<Question> список об'єктів
+     * @return List<QuestionAnswerData> список об'єктів
      */
-    private List<Question> convertStringToListQuestion(String question) {
-        Type listOfMyClassObject = new TypeToken<ArrayList<Question>>() {}.getType();
+    private List<QuestionAnswerData> convertStringToListQuestionAnswerData(String question) {
+        Type listOfMyClassObject = new TypeToken<ArrayList<QuestionAnswerData>>() {}.getType();
         return gson.fromJson(question, listOfMyClassObject);
     }
 }

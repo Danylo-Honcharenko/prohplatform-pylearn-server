@@ -21,19 +21,12 @@ public interface TestServiceI {
      */
     GetAllTestResponse getAll();
     /**
-     * Отримати тест по UUID
-     *
-     * @param uuid UUID тесту
-     * @return GetTestResponse відповідь API
-     */
-    GetTestResponse getTestByUUID(String uuid);
-    /**
      * Отримати тести по ID теми
      *
      * @param topicId ID теми
      * @return GetAllTestResponse відповідь API
      */
-    GetAllTestResponse getTestByTopicId(Integer topicId);
+    GetAllTestResponse getTestByTopicId(Long topicId);
     /**
      * Перевірити тест
      *

@@ -47,7 +47,7 @@ public class UserToCurrentUserResponseTest {
 
         TestResult testResult = TestResult.builder()
                 .id(1L)
-                .testUuid("dfdsf3324234dasd")
+                .testId(1L)
                 .userId(2L)
                 .maxAssessment(100)
                 .assessment(15)

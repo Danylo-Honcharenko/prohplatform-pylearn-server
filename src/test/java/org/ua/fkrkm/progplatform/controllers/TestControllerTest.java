@@ -27,12 +27,6 @@ public class TestControllerTest {
     }
 
     @Test
-    public void getTestByUUID() {
-        testController.getTestByUUID("uuid");
-        verify(testService).getTestByUUID("uuid");
-    }
-
-    @Test
     public void getAllTest() {
         testController.getAll();
         verify(testService).getAll();

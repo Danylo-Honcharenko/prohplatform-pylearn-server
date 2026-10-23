@@ -1,7 +1,6 @@
 package org.ua.fkrkm.progplatform.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -43,25 +42,6 @@ public class TestController {
     @PostMapping("/check")
     public CheckTestAnswersResultResponse check(@RequestBody CheckTestAnswersRequest request) {
         return testService.check(request);
-    }
-
-    /**
-     * Отримати тест по UUID
-     *
-     * @param uuid UUID тесту
-     * @return GetTestResponse відповідь API
-     */
-    @Operation(
-            summary = "Отримати тест по UUID"
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "OK", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = GetTestResponse.class))}),
-            @ApiResponse(responseCode = "500", description = "INTERNAL_SERVER_ERROR", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))}),
-    })
-    @ResponseBody
-    @GetMapping("/get")
-    public GetTestResponse getTestByUUID(@Parameter(description = "ID тесту") @RequestParam(name = "uuid") String uuid) {
-        return testService.getTestByUUID(uuid);
     }
 
     /**

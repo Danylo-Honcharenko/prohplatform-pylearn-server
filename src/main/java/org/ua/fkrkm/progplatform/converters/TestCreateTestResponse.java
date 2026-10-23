@@ -1,39 +1,31 @@
 package org.ua.fkrkm.progplatform.converters;
 
-import org.ua.fkrkm.progplatformclientlib.data.CreateTestData;
+import lombok.RequiredArgsConstructor;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
-import org.ua.fkrkm.proglatformdao.entityMongo.Question;
-import org.ua.fkrkm.proglatformdao.entityMongo.Test;
-import org.ua.fkrkm.proglatformdao.entityMongo.view.QuestionView;
+import org.ua.fkrkm.proglatformdao.entity.Question;
+import org.ua.fkrkm.proglatformdao.entity.Test;
+import org.ua.fkrkm.progplatformclientlib.data.CreateTestData;
+import org.ua.fkrkm.progplatformclientlib.data.QuestionData;
 import org.ua.fkrkm.progplatformclientlib.response.*;
 
-import java.util.List;
-
 @Component
+@RequiredArgsConstructor
 public class TestCreateTestResponse implements Converter<Test, CreateTestResponse> {
+
+    // Конвертор питань
+    private final Converter<Question, QuestionData> questionConverter;
 
     @Override
     public CreateTestResponse convert(Test source) {
         return new CreateTestResponse(CreateTestData.builder()
-                .uuid(source.getId())
+                .id(source.getId())
                 .name(source.getName())
-                .topicId(source.getTopicId().longValue())
-                .questions(questionsToQuestionsView(source.getQuestions()))
+                .topicId(source.getTopicId())
+                .questions(source.getQuestions().stream()
+                        .map(this.questionConverter::convert)
+                        .toList())
                 .created(source.getCreated())
                 .build());
-    }
-
-    private List<QuestionView> questionsToQuestionsView(List<Question> questions) {
-        return questions.stream()
-                .map(this::convertQuestionToQuestionView)
-                .toList();
-    }
-
-    private QuestionView convertQuestionToQuestionView(Question question) {
-        return QuestionView.builder()
-                .question(question.getQuestion())
-                .options(question.getOptions())
-                .build();
     }
 }

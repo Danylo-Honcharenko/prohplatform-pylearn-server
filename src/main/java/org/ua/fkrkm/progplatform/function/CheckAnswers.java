@@ -1,8 +1,8 @@
 package org.ua.fkrkm.progplatform.function;
 
 import org.springframework.util.Assert;
-import org.ua.fkrkm.proglatformdao.entityMongo.Question;
-import org.ua.fkrkm.proglatformdao.entityMongo.view.AnswerView;
+import org.ua.fkrkm.proglatformdao.entity.Question;
+import org.ua.fkrkm.progplatformclientlib.data.AnswerData;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -10,7 +10,7 @@ import java.util.function.Predicate;
 /**
  * Клас перевірки відповідей
  */
-public class CheckAnswers implements Predicate<AnswerView> {
+public class CheckAnswers implements Predicate<AnswerData> {
     // Список питань
     private final List<Question> questions;
 
@@ -24,12 +24,12 @@ public class CheckAnswers implements Predicate<AnswerView> {
     }
 
     @Override
-    public boolean test(AnswerView answerView) {
-        Assert.notNull(answerView,
-                "AnswerView must not be null!");
+    public boolean test(AnswerData answerData) {
+        Assert.notNull(answerData,
+                "AnswerData must not be null!");
         for (Question question : questions) {
-            if (question.getQuestion().equals(answerView.getQuestion())) {
-                return question.getCorrectAnswer().equals(answerView.getAnswer());
+            if (question.getId().equals(answerData.getQuestionId())) {
+                return question.getCorrectAnswer().equals(answerData.getAnswer());
             }
         }
         return false;
