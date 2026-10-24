@@ -24,6 +24,7 @@ import org.ua.fkrkm.progplatform.services.ModuleServiceI;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -108,12 +109,10 @@ public class ModuleServiceImpl implements ModuleServiceI {
     @Override
     public SetModuleTopicCompletedResponse setCompletedModuleTopic(SetModuleTopicCompletedRequest request) {
         ModuleStat moduleStat = this.createModuleCompleteRequestModuleStatConverter.convert(request);
-        try {
-            Long id = (long) this.moduleStatDao.create(moduleStat);
-            moduleStat.setId(id);
-            return this.createModuleCompleteResponseModuleStatConverter.convert(moduleStat);
-        } catch (DuplicateKeyException duplicateKeyException) {
+        Long id = this.moduleStatDao.create(moduleStat);
+        if (Objects.isNull(id))
             throw new ProgPlatformException("Тема вже відмічена як переглянута!");
-        }
+        moduleStat.setId(id);
+        return this.createModuleCompleteResponseModuleStatConverter.convert(moduleStat);
     }
 }

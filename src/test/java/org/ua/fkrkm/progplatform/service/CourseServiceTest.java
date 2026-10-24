@@ -55,7 +55,7 @@ public class CourseServiceTest {
                 .thenReturn(User.builder().id(1L).build());
 
         when(this.courseDao.create(any()))
-                .thenReturn(1);
+                .thenReturn(1L);
 
         assertNotNull(this.courseService.create(CreateCourseRequest.builder().name("name").description("desc").build()));
     }

@@ -75,7 +75,7 @@ public class UserServiceTest {
                 .thenReturn(User.builder().build());
 
         when(userDao.create(any(User.class)))
-                .thenReturn(1);
+                .thenReturn(1L);
 
         when(createUserResponseConverter.convert(any(User.class)))
                 .thenReturn(new CreateUserResponse(CreateUserData.builder().build()));
